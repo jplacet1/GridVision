@@ -739,6 +739,9 @@ class App(ttk.Window):
                    command=lambda: self._decidir("Confirmado")).pack(side=LEFT)
         ttk.Button(acoes, text="Ilegível", bootstyle=(WARNING, OUTLINE),
                    command=lambda: self._decidir("Ilegível")).pack(side=LEFT, padx=8)
+        # display em outra tela (não a de consumo): pedir nova foto; fora do aprendizado de legibilidade
+        ttk.Button(acoes, text="Outra função", bootstyle=(WARNING, OUTLINE),
+                   command=lambda: self._decidir(pl.OUTRA_FUNCAO)).pack(side=LEFT, padx=(0, 8))
         ttk.Button(acoes, text="Pular", bootstyle=(SECONDARY, OUTLINE),
                    command=self._pular).pack(side=LEFT)
         self.bt_voltar = ttk.Button(acoes, text="Voltar", bootstyle=(SECONDARY, LINK),
@@ -980,7 +983,7 @@ class App(ttk.Window):
         barra = ttk.Frame(t)
         barra.pack(fill=X, pady=(0, 8))
         self._rotulo(barra, "DECISÃO")
-        self.h_dec = self._combo(barra, ["Todas", "Confirmado", "Corrigido", "Ilegível"], 12, self._preencher_historico)
+        self.h_dec = self._combo(barra, ["Todas", "Confirmado", "Corrigido", "Ilegível", pl.OUTRA_FUNCAO], 12, self._preencher_historico)
         self._rotulo(barra, "STATUS")
         self.h_st = self._combo(barra, ["Todos"] + pl.STATUS, 16, self._preencher_historico)
         self._rotulo(barra, "PROBLEMA")
@@ -1083,7 +1086,7 @@ class App(ttk.Window):
                 tv.insert("", END, iid=str(i), tags=(r.status,), values=(
                     r.analisado_em, r.lote, r.arquivo, rotulo_status(r.status), ", ".join(r.lista_problemas) or "-", r.decisao,
                     r.leitura_final or "-", r.leitura_informada or "-", r.motivo))
-        cont = {d: sum(1 for r in vis if r.decisao == d) for d in ("Confirmado", "Corrigido", "Ilegível")}
+        cont = {d: sum(1 for r in vis if r.decisao == d) for d in ("Confirmado", "Corrigido", "Ilegível", pl.OUTRA_FUNCAO)}
         self.h_resumo.configure(text=f"{len(vis)} de {len(self.historico)} fotos  ·  "
                                      + "  ·  ".join(f"{k} {v}" for k, v in cont.items()))
 

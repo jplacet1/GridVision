@@ -50,6 +50,8 @@ AUTOMATICOS = {CONFERE}
 # Ilegível com certeza alta (classificador de legibilidade abaixo do limiar, decisão de 18/10/2026)
 # também sai da fila; o destino (pedir nova foto?) ainda será definido pelo grupo.
 EXCLUIDOS = {SEM_MEDIDOR, ILEGIVEL_CERTO}
+# Decisão do analista quando o display mostra outra tela, não a de consumo (pedido do João Pedro, 28/11/2026).
+OUTRA_FUNCAO = "Outra função"
 DECISAO_EXCLUIDA = {SEM_MEDIDOR: "Excluída (sem medidor)", ILEGIVEL_CERTO: "Excluída (ilegível): pedir nova foto"}
 
 # Tipos de problema, para filtrar resultados e histórico. Uma foto pode ter mais de um.
@@ -97,7 +99,7 @@ class Resultado:
     leitura_informada: str
     status: str
     motivo: str
-    decisao: str = ""          # preenchido na revisão: Confirmado, Corrigido, Ilegível
+    decisao: str = ""          # preenchido na revisão: Confirmado, Corrigido, Ilegível, Outra função
     numero_final: str = ""
     leitura_final: str = ""
     problemas: str = ""        # tipos de problema separados por " | " (ver PROBLEMAS)
