@@ -165,6 +165,12 @@ class TestFuncaoDoDisplay(unittest.TestCase):
         c = pl._modelo._leituras_do_visor(self.textos((10, "03007237")))
         self.assertIn(("007237", 0.99, "03"), c)
 
+    def test_funcao_103(self):
+        c = pl._modelo._leituras_do_visor(self.textos((10, "103"), (40, "007237")))
+        self.assertIn(("007237", 0.99, "103"), c)
+        c = pl._modelo._leituras_do_visor(self.textos((10, "103007237")))
+        self.assertIn(("007237", 0.99, "103"), c)
+
     def test_leitura_sem_zeros_a_esquerda(self):
         n = pl._modelo.normalizar_leitura
         self.assertEqual(n("007237"), "7237")
@@ -175,7 +181,6 @@ class TestFuncaoDoDisplay(unittest.TestCase):
     def test_leitura_curta_nao_e_cortada(self):
         c = pl._modelo._leituras_do_visor(self.textos((10, "042884")))
         self.assertEqual(c, [("042884", 0.99, None)])
-
 
 
 class TestCodigoBarras(unittest.TestCase):

@@ -45,8 +45,8 @@ FATOR_AMPLIACAO = 2.0
 MARGEM_CAIXA = 0.10          # folga ao checar se um texto está dentro da caixa
 MIN_DIGITOS_FORA_PLACA = 6   # número informado achado fora da placa só conta se for longo
 # Códigos de função do display que mostram o consumo (leitura). Informado pelo grupo em 18/10/2026:
-# "geralmente a 03". Outros códigos podem ser acrescentados por GRIDVISION_FUNCOES_LEITURA="03,..."
-FUNCOES_LEITURA = {c.strip().zfill(2) for c in os.environ.get("GRIDVISION_FUNCOES_LEITURA", "03").split(",") if c.strip()}
+# "geralmente a 03"; 103 também é consumo (20/11/2026). Outros por GRIDVISION_FUNCOES_LEITURA="03,103,..."
+FUNCOES_LEITURA = {c.strip().zfill(2) for c in os.environ.get("GRIDVISION_FUNCOES_LEITURA", "03,103").split(",") if c.strip()}
 MIN_DIGITOS_COM_FUNCAO = 7   # "03" + leitura de 5 ou mais dígitos; abaixo disso não separa
 # Modelos do OCR por GRIDVISION_OCR. v6_medium é o padrão do PaddleOCR 3.7 (lang="en"), o dos experimentos.
 MODELOS_OCR = {
@@ -253,8 +253,9 @@ def _leituras_do_visor(textos):
     Devolve [(leitura, confiança, função ou None)]."""
     toks = sorted((t["x"], _digitos(t["texto"]), t["conf"]) for t in textos if _digitos(t["texto"]))
     funcao = None
-    # função lida como texto separado: 1 ou 2 dígitos à esquerda de um número maior
-    if len(toks) > 1 and len(toks[0][1]) <= 2 and max(len(d) for _, d, _ in toks[1:]) >= 3:
+    # função lida como texto separado: 1 ou 2 dígitos (ou um código de 3 conhecido, ex.: 103) à esquerda de um número maior
+    if (len(toks) > 1 and (len(toks[0][1]) <= 2 or toks[0][1] in FUNCOES_LEITURA)
+            and max(len(d) for _, d, _ in toks[1:]) >= 3):
         funcao = toks[0][1].zfill(2)
         toks = toks[1:]
     cands = [(d, c, funcao) for _, d, c in toks]
@@ -264,6 +265,9 @@ def _leituras_do_visor(textos):
     for d, c, f in list(cands):
         if f is None and len(d) >= MIN_DIGITOS_COM_FUNCAO:
             cands.append((d[2:], c, d[:2]))
+        # código de 3 dígitos grudado: "103007237" -> função 103, leitura 007237
+        if f is None and len(d) >= MIN_DIGITOS_COM_FUNCAO + 1 and d[:3] in FUNCOES_LEITURA:
+            cands.append((d[3:], c, d[:3]))
     return cands
 
 

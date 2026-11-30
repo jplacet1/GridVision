@@ -144,5 +144,5 @@ A meta é resolver 50% das leituras sem analista, com erro zero. Medido em 200 f
 | 13 | Perguntas da BU (tempo médio de análise, tipos de medidor mais frequentes, precisão aceitável, o que fica sempre humano). D1 a D5, volume e gatilho da foto foram esclarecidos pelo grupo em 17/10/2026 | Grupo, com a Neoenergia |
 | Metas | Definir valor-alvo para localização, acerto exato da leitura e segurança, e validar com a Neoenergia (item 11 da checklist) | Grupo, antes do SR2 |
 | 17 | Termo "ACR" nas notas do atendimento de 17/10 (condição para a disciplina ser considerada entregue). Provável erro de fala ou transcrição | Grupo, confirmar com o professor |
-| 18 | Códigos de função de consumo do display além do 03 (o grupo disse "geralmente a 03") | Grupo |
+| 18 | Códigos de função de consumo do display além do 03 e do 103 (103 confirmado pelo grupo em 20/11/2026; analógicos não têm função) | Grupo |
 | Notion só | Dois itens do Kanban do Notion não estão na checklist: "Escolher a métrica oficial do número do medidor (38% igual ou 42% contido)" e "Investigar fotos sem registro no CSV (sufixo _001 a _008)". Decidir se entram e com que prioridade (20/11/2026). O Kanban também marcava o valor-alvo das métricas como concluído; voltou a não iniciado em 20/11, porque o item 11 segue a fazer | João Pedro |
