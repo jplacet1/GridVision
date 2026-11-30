@@ -61,14 +61,18 @@ def tarefas(s, pid):
 def main():
     modo, lote, email, senha = sys.argv[1], Path(sys.argv[2]), sys.argv[3], sys.argv[4]
     titulo = f"GridVision conferência dos Confere ({lote.name})"
+    if len(titulo) > 50:  # limite do Label Studio; o título longo continua valendo para o lote_demo6
+        titulo = f"GridVision Confere ({lote.name})"[:50]
     s = sessao(email, senha)
     ps = s.get(f"{URL}/api/projects", params={"page_size": 100}).json()
     proj = next((p for p in ps.get("results", ps) if p["title"] == titulo), None)
     if modo == "criar":
-        conf = [r for r in csv.DictReader(open(lote / "resultados_app.csv", encoding="utf-8"), delimiter=";")
+        conf = [r for r in csv.DictReader(open(lote / "resultados_app.csv", encoding="utf-8-sig"), delimiter=";")
                 if r["status"] == "Confere"]
         if proj is None:
-            proj = s.post(f"{URL}/api/projects", json={"title": titulo, "label_config": SO_IMAGEM}).json()
+            r = s.post(f"{URL}/api/projects", json={"title": titulo, "label_config": SO_IMAGEM})
+            r.raise_for_status()
+            proj = r.json()
         # o upload devolve a tarefa sem id; o nome do arquivo fica no fim da URL da imagem
         def nome(t):
             return next((r["arquivo"] for r in conf if t["data"]["image"].endswith(r["arquivo"])), None)

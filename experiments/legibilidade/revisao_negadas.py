@@ -25,14 +25,16 @@ def estrato(r):
 
 
 def preparar(lote):
-    res = list(csv.DictReader(open(lote / "resultados_app.csv", encoding="utf-8"), delimiter=";"))
+    res = list(csv.DictReader(open(lote / "resultados_app.csv", encoding="utf-8-sig"), delimiter=";"))
     grupos = {}
     for r in res:
         if r["status"] != "Sem medidor":  # sem medidor não tem leitura a julgar
             grupos.setdefault(estrato(r), []).append(r)
     rng = random.Random(SEED)
-    amostra = (grupos["negada 0,20-0,40"] + grupos["negada <0,20"]
+    # com o limiar 0,02 (20/11) a faixa 0,20-0,40 fica vazia
+    amostra = (grupos.get("negada 0,20-0,40", []) + grupos.get("negada <0,20", [])
                + rng.sample(grupos["controle"], N_CONTROLE))
+    assert len(amostra) <= 999, "ids de 3 dígitos (avaliar lê o nome com [-7:-4])"
     rng.shuffle(amostra)
     pasta = lote / "revisao_cega"
     pasta.mkdir(exist_ok=False)  # não sobrescreve uma revisão já feita
@@ -40,14 +42,15 @@ def preparar(lote):
         w = csv.writer(f, delimiter=";")
         w.writerow(["id", "arquivo", "estrato", "prob_legivel", "status"])
         for i, r in enumerate(amostra, 1):
-            shutil.copy(r["caminho"], pasta / f"{i:03d}.jpg")
+            # a saída do app/processar.py não tem "caminho": a foto está em <lote>/fotos
+            shutil.copy(r.get("caminho") or lote / "fotos" / r["arquivo"], pasta / f"{i:03d}.jpg")
             w.writerow([f"{i:03d}", r["arquivo"], estrato(r), r["prob_legivel"], r["status"]])
     print(len(amostra), "fotos em", pasta, Counter(estrato(r) for r in amostra))
 
 
 def avaliar(lote, export_json):
     chave = {l["id"]: l for l in csv.DictReader(open(lote / "revisao_cega_chave.csv", encoding="utf-8"), delimiter=";")}
-    total = Counter(estrato(r) for r in csv.DictReader(open(lote / "resultados_app.csv", encoding="utf-8"), delimiter=";")
+    total = Counter(estrato(r) for r in csv.DictReader(open(lote / "resultados_app.csv", encoding="utf-8-sig"), delimiter=";")
                     if r["status"] != "Sem medidor")
     resposta = {}
     for t in json.load(open(export_json, encoding="utf-8")):
