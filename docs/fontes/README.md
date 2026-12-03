@@ -9,6 +9,7 @@ Resumos em Markdown dos documentos da pasta do Drive, feitos em 03/10/2026. São
 | [data-understanding.md](data-understanding.md) | DU, 26/08 | Incompleto. Os números e o formato dos arquivos do SR1 prevalecem |
 | [cronograma.md](cronograma.md) | Cronograma CRISP-DM | Vigente |
 | [sr1.md](sr1.md) | SR1, 03/10 | Vigente |
+| [sr2-orientacoes.md](sr2-orientacoes.md) | Mensagem do professor Erick, 03/12 | Vigente. Formato e critérios do SR2 (10 minutos) |
 | [ideacao.md](ideacao.md) | Documento 1, 29/08 | Histórico (desenho antigo). Os fatos da base continuam válidos |
 | [matriz-impacto-esforco.md](matriz-impacto-esforco.md) | Documento 3, 29/08 | Histórico |
 | [definicao-da-solucao.md](definicao-da-solucao.md) | Documento 4, 11/09 | Histórico. Prazos e metas não valem |
